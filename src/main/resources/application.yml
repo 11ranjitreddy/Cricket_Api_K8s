@@ -8,38 +8,33 @@ spring:
   cloud:
     gateway:
       routes:
-        # Product Service
-#        - id: product-service
-#          uri: http://localhost:8092
-#          predicates:
-#            - Path=/api/products/**
-
         # LiveScore Service
-        - id: LiveScore-service
-          uri: http://localhost:774
+        - id: livescore-service
+          uri: http://live-score-service:7774
           predicates:
             - Path=/api/livescore/**
 
         # Team Service
-        - id: Team-service
-          uri: http://localhost:7772
+        - id: team-service
+          uri: http://team-service:7772
           predicates:
             - Path=/api/teams/**
 
         # Customer / Auth Service
         - id: customer-service
-          uri: http://localhost:7771
+          uri: http://customer-service:7771
           predicates:
             - Path=/api/auth/**
 
-       # Match Service
+        # Match Service
         - id: match-service
-          uri: http://localhost:7773
+          uri: http://match-service:7773
           predicates:
-             - Path=/api/matches/**
+            - Path=/api/matches/**
+
 eureka:
   client:
     service-url:
-      defaultZone: http://0.0.0.0:8762/eureka/
+      defaultZone: http://service-registry:8762/eureka/
     register-with-eureka: true
     fetch-registry: true
